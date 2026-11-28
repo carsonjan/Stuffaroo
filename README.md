@@ -6,9 +6,9 @@
 
 A campus marketplace where students buy, sell, rent and borrow things from each other. Built for HackCamp 2026.
 
-**Live at [Stuffaroo.shop](https://stuffaroo.shop/marketplace)** · [Demo video](docs/demo/stuffaroo-demo.mp4)
+**Live at [Stuffaroo.shop](https://app.stuffaroo.shop/marketplace)** · [Demo video](docs/demo/stuffaroo-demo.mp4)
 
-[![Stuffaroo marketplace home](docs/snapshots/desktop/01-home-fold.jpg)](https://stuffaroo.shop/marketplace)
+[![Stuffaroo marketplace home](docs/snapshots/desktop/01-home-fold.jpg)](https://app.stuffaroo.shop/marketplace)
 
 </div>
 
@@ -40,7 +40,7 @@ Students buy things they only need for a week, and throw out perfectly good stuf
 ## Live demo
 
 - Homepage: https://stuffaroo.shop
-- Marketplace: https://stuffaroo.shop/marketplace
+- Marketplace: https://app.stuffaroo.shop/marketplace
 
 Everything runs on one Vultr server and talks to the real services: Tiger Data for the database, Gemini for matching, and Auth0 for sign-in.
 
@@ -246,7 +246,7 @@ Docker Compose runs Nginx, Certbot, the homepage, the marketplace, and the API. 
    docker compose run --rm api python -m app.core.db
    ```
 
-   Seed data separately only if required for the target database; see the database setup above. Visit `https://stuffaroo.shop/` and `https://stuffaroo.shop/marketplace`, then check sign-in and the marketplace's API-backed pages. Inspect failures with `docker compose logs`.
+   Seed data separately only if required for the target database; see the database setup above. Visit `https://stuffaroo.shop/` and `https://app.stuffaroo.shop/marketplace`, then check sign-in and the marketplace's API-backed pages. Inspect failures with `docker compose logs`.
 
 ### Connecting the real services
 
@@ -264,7 +264,7 @@ GitHub Actions (`.github/workflows/ci.yml`) runs `pnpm check` and a production b
 
 ## Demo
 
-Use the live site at https://stuffaroo.shop/marketplace, or run it locally with the database seeded. With two demo Auth0 users (see [docs/handoff-auth0.md](docs/handoff-auth0.md)), for example Maya and Jordan:
+Use the live site at https://app.stuffaroo.shop/marketplace, or run it locally with the database seeded. With two demo Auth0 users (see [docs/handoff-auth0.md](docs/handoff-auth0.md)), for example Maya and Jordan:
 
 1. As Jordan, list an item at `/marketplace/listings/new`.
 2. As Maya, describe a need at `/marketplace/wanted/new` and click "Find matches". The results say whether they were ranked with Gemini embeddings or by keyword.
